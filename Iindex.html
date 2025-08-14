@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakshi Rani | Web Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .toast {
+      visibility: hidden;
+      min-width: 250px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 12px;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.5s ease, bottom 0.5s ease;
+    }
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Sakshi Rani</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#about" class="nav-link">About Me</a></li>
+    </ul>
+    <a href="#contact" class="contact-btn">Contact</a>
+
+  </nav>
+  <section id="home" class="hero">
+    <div class="hero-image">
+      <img src="SAKSHI.jpg" alt="Sakshi Rani" />
+    </div>
+    <div class="hero-text">
+      <h1>I'm a <span class="highlight">Web<br>Developer</span></h1>
+      <p class="description">
+        I am a Web Developer specializing in creating responsive, user-friendly websites and web applications.
+        I have experience with front-end technologies like HTML, CSS, and JavaScript, and I focus on building
+        clean, modern, and accessible digital experiences.
+      </p>
+      <a href="Sakshi Rani.pdf" class="download-btn">Download Resume</a>
+    </div>
+  </section>
+  <section id="projects">
+  <h2>Projects</h2>
+  <div class="project-description">
+    <p>
+      Finger Print Door Lock<br>
+      Library Management System<br>
+      Portfolio
+    </p>
+  </div>
+</section>
+  <section id="about">
+  <h2>About Me</h2>
+  <div class="about-description">
+    <p>
+      Hello! I'm a passionate web developer with experience in creating
+      modern, responsive websites using HTML, CSS, and JavaScript. I love building clean and functional user interfaces.
+    </p>
+  </div>
+</section>
+  <section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-form">
+    <form action="#" method="post">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Sakshi Rani. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions </a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+          link.classList.add("active");
+        }
+      });
+    });
+    function showPopup() {
+  alert("✅ Message sent successfully!");
+}
+  </script>
+
+</body>
+</html>
